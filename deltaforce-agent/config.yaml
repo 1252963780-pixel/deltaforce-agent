@@ -1,0 +1,87 @@
+# ============================================================
+# 三角洲行动 AI 智能制造助手 — 配置文件
+# ============================================================
+
+# ---- 游戏显示设置 ----
+display:
+  width: 1920
+  height: 1080
+  # 多显示器时指定截图显示器编号 (0 = 主显示器)
+  screen_index: 0
+
+# ---- 调度策略 ----
+schedule:
+  # 制造检查周期 (cron 表达式)
+  # 推荐每 30 分钟检查一次，确保在 6-8h 制造周期内不漏收
+  check_cron: "*/30 * * * *"
+  # 市场行情刷新周期
+  market_refresh_cron: "0 */2 * * *"
+  # 是否启用自动制造 (关闭后只监控不操作)
+  auto_craft: true
+  # 最大连续失败次数 (超过后暂停并通知)
+  max_consecutive_failures: 3
+
+# ---- 特勤处 UI 坐标 (16:9 1920x1080 全屏窗口) ----
+# 注意：需根据你的实际分辨率和窗口位置校准
+# 可使用 npm run test-vision 辅助校准
+coords:
+  # 各制造台在主界面的点击位置
+  workbenches:
+    workbench:     { x: 600, y: 520 }   # 工作台 (弹药制造)
+    armor_bench:   { x: 800, y: 520 }   # 防具台 (护甲制造)
+    pharma_bench:  { x: 1000, y: 520 }  # 制药台
+    tech_center:   { x: 1200, y: 520 }  # 技术中心
+
+  # 制造台内部通用按钮
+  buttons:
+    collect:       { x: 960, y: 700 }   # 收取成品按钮
+    start_craft:   { x: 960, y: 750 }   # 开始制造按钮
+    confirm:       { x: 960, y: 600 }   # 确认对话框
+    back:          { x: 100, y: 1000 }  # 返回主界面
+    close_popup:   { x: 1850, y: 100 }  # 关闭弹窗 (右上角 X)
+
+  # 物品选择列表 (第一个物品的 Y 坐标和间距)
+  item_list:
+    first_y: 300
+    spacing: 60
+
+# ---- 制造策略 ----
+crafting:
+  # 优先制造的子弹 (按优先级排列)
+  # 留空则完全由 AI 根据市场行情决策
+  priority_ammo:
+    - ".300 BLK"
+    - "7.62x39mm AP"
+    - "5.8x42 DBP87"
+
+  # 优先制造的护甲
+  priority_armor:
+    - "精英防弹背心"
+    - "FS 复合防弹衣"
+    - "HVK 防弹衣"
+
+  # 制造策略模式: "max_profit" | "priority_first" | "balanced"
+  strategy: "max_profit"
+
+  # 材料安全库存 (低于此数量时暂停对应物品的制造)
+  min_materials:
+    钛合金: 10
+    特种钢: 15
+    电钻: 5
+
+# ---- AI 视觉模型配置 ----
+vision:
+  # 最大重试次数
+  max_retries: 3
+  # 截图保存目录 (用于调试)
+  screenshot_dir: "./screenshots"
+  # 是否保存截图 (调试时开启)
+  save_screenshots: true
+  # 截图压缩质量 (1-100, 降低可节省 API token)
+  jpeg_quality: 75
+
+# ---- 日志 ----
+logging:
+  level: "info"  # debug | info | warn | error
+  file: "./logs/agent.log"
+  max_files: 7  # 保留最近 7 天日志

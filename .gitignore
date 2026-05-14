@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment (contains API keys)
+.env
+
+# Screenshots & logs
+screenshots/
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/

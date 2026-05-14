@@ -1,0 +1,21 @@
+{
+  "name": "deltaforce-ai-agent",
+  "version": "1.0.0",
+  "description": "AI Agent 驱动的三角洲行动特勤处智能制造助手 — 双 Agent 协作架构，多模态视觉感知 + 长链推理决策",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test-vision": "node src/test-vision.js",
+    "test-action": "node src/test-action.js"
+  },
+  "dependencies": {
+    "openai": "^4.73.0",
+    "node-cron": "^3.0.3",
+    "screenshot-desktop": "^1.15.4",
+    "js-yaml": "^4.1.0",
+    "axios": "^1.7.9",
+    "sharp": "^0.33.5",
+    "dotenv": "^16.4.7"
+  }
+}
